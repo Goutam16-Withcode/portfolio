@@ -1,0 +1,8 @@
+node_modules/
+.next/
+.next-verify/
+out/
+.env*.local
+.env
+data/guestbook.json
+tsconfig.tsbuildinfo
