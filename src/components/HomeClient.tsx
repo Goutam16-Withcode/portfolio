@@ -352,7 +352,7 @@ export function HomeClient() {
                   )}
 
                   <div className="project-actions">
-                    {proj.slug === "atlas" ? (
+                    {proj.slug === "atlas" || proj.slug === "anvesh" ? (
                       <button
                         type="button"
                         className="mini-link accent"
@@ -363,6 +363,10 @@ export function HomeClient() {
                       >
                         {isArchOpen ? "Hide Architecture" : "Inspect Architecture"}
                       </button>
+                    ) : proj.slug === "chitrabodh" ? (
+                      <Link href="/lab?tab=vision" className="mini-link accent" onClick={() => playClick()}>
+                        Open Vision Lab →
+                      </Link>
                     ) : (
                       <a href="#lab" className="mini-link accent" onClick={() => playClick()}>
                         Try Live Simulator →

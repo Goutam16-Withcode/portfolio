@@ -275,6 +275,93 @@ export const PROJECTS: ProjectItem[] = [
     labTab: "bugify",
   },
   {
+    slug: "anvesh",
+    title: "ANVESH (अन्वेष)",
+    tagline: "AI-Powered Global Career Discovery & Multi-Stage Recommendation Platform",
+    category: "Featured",
+    lenses: ["all", "ml-systems", "genai"],
+    metrics: [
+      { label: "Skill Ontology", value: "15,400+ canonical nodes" },
+      { label: "ML Ranker", value: "LightGBM LambdaMART + TreeSHAP" },
+      { label: "Vector + Dedup", value: "Qdrant 384d + MinHash LSH" },
+    ],
+    stack: ["FastAPI", "Next.js", "Qdrant", "LightGBM", "PostgreSQL"],
+    summary:
+      "Engineered an AI career discovery and recommendation platform replacing brittle keyword search with a 15,400+ canonical skill ontology, 384-dimensional Qdrant HNSW semantic retrieval, MinHash LSH deduplication (Jaccard > 0.88), deterministic LightGBM LambdaMART + TreeSHAP ranking, and a real-time What-If skill simulation engine.",
+    architecture: [
+      {
+        step: "01 · Skill Ontology & MinHash LSH Ingestion",
+        detail:
+          "Normalizes arbitrary resume and job skill variants onto a 15,400+ canonical skill graph while deduplicating scraped listings via MinHash LSH (Jaccard > 0.88) and exponential freshness decay.",
+      },
+      {
+        step: "02 · 384-Dim Qdrant Retrieval + LightGBM LambdaMART",
+        detail:
+          "Combines dense 384-dim HNSW vector retrieval in Qdrant with PostgreSQL 16 storage and deterministic LightGBM LambdaMART ranking optimized for NDCG@10.",
+      },
+      {
+        step: "03 · TreeSHAP Explainability & What-If Engine",
+        detail:
+          "Pairs every job match with TreeSHAP feature attributions and a counterfactual What-If simulator showing exact opportunities unlocked by learning new skills.",
+      },
+    ],
+    engineeringDecisions: [
+      "Used deterministic LightGBM LambdaMART + TreeSHAP instead of uncalibrated LLM scoring so every ranking decision is reproducible and explainable.",
+      "Built a 15,400+ canonical skill ontology so equivalent terms like K8s and Kubernetes Orchestration resolve to the same graph node.",
+    ],
+    failureModes: [
+      {
+        risk: "Duplicate scraped postings and stale listings crowding top-K results",
+        mitigation: "MinHash LSH deduplication (Jaccard > 0.88) paired with exponential freshness decay.",
+      },
+    ],
+    githubUrl: "https://github.com/Goutam16-Withcode/Anvesh.github.io",
+  },
+  {
+    slug: "chitrabodh",
+    title: "ChitraBodh",
+    tagline: "IIT Gandhinagar arXiv Figure Extraction, BLIP-Large Captioning & OCR/VLM CLI",
+    category: "Featured",
+    lenses: ["all", "research", "genai"],
+    metrics: [
+      { label: "EasyOCR Char F1", value: "60.32%" },
+      { label: "Tesseract Word F1", value: "50.72%" },
+      { label: "Models Compared", value: "5 OCR & VLMs" },
+    ],
+    stack: ["PyMuPDF", "BLIP-Large", "EasyOCR", "Tesseract", "CLIP"],
+    summary:
+      "Built at IIT Gandhinagar (under Prof. Mayank Singh) to extract figures from arXiv papers using PyMuPDF, render vector-graphic regions as images, remove duplicates, generate captions with BLIP-Large, and benchmark 5 OCR and vision-language models using LCS, Levenshtein distance, and CLIP.",
+    architecture: [
+      {
+        step: "01 · PyMuPDF Ingestion & Vector Rendering",
+        detail:
+          "Parses arXiv PDFs, extracts embedded figures, and rasterizes multi-part vector-graphic regions with perceptual deduplication.",
+      },
+      {
+        step: "02 · BLIP-Large Captioning & 5-Model OCR Benchmark",
+        detail:
+          "Generates dense captions via BLIP-Large and runs 5 OCR/vision-language systems, scoring outputs with LCS, Levenshtein distance, and CLIP.",
+      },
+      {
+        step: "03 · Rate-Limited JSONL & Google Drive Sync",
+        detail:
+          "Streams structured results to JSONL with API rate-limit backoff and automated Google Drive synchronization.",
+      },
+    ],
+    engineeringDecisions: [
+      "Rendered vector-graphic regions directly from PDF drawing commands via PyMuPDF rather than relying solely on embedded raster images.",
+      "Combined lexical metrics (LCS, Levenshtein, Char/Word F1) with semantic CLIP scoring to capture both exact symbol fidelity and caption alignment.",
+    ],
+    failureModes: [
+      {
+        risk: "Duplicate figure panels or API throttling on large arXiv batches",
+        mitigation: "Image deduplication stage + built-in rate-limit handler and resumable JSONL streaming.",
+      },
+    ],
+    githubUrl: "https://github.com/Goutam16-Withcode/ChitraBodh",
+    labTab: "vision",
+  },
+  {
     slug: "bike-demand-cli",
     title: "Bike-Demand Forecasting CLI",
     tagline: "Leakage-Safe 5-Stage Time-Series Pipeline (Hash Fellowship)",
@@ -317,50 +404,6 @@ export const PROJECTS: ProjectItem[] = [
     ],
     githubUrl: PROFILE.socials.github,
     labTab: "benchmarks",
-  },
-  {
-    slug: "arxiv-vision-cli",
-    title: "arXiv Figure & OCR/VLM Pipeline",
-    tagline: "Scientific Diagram Extraction, Captioning & Evaluation CLI (IIT-Gn)",
-    category: "Research & CLI System",
-    lenses: ["all", "research", "genai"],
-    metrics: [
-      { label: "EasyOCR Char F1", value: "60.32%" },
-      { label: "Tesseract Word F1", value: "50.72%" },
-      { label: "Models Compared", value: "5 OCR & VLMs" },
-    ],
-    stack: ["PyMuPDF", "BLIP-Large", "EasyOCR", "Tesseract", "CLIP"],
-    summary:
-      "Built an end-to-end CLI at IIT Gandhinagar (under Prof. Mayank Singh) to ingest arXiv papers, render vector-graphic figure regions with PyMuPDF, deduplicate crops, caption with BLIP-Large, and benchmark 5 OCR/VLM models using LCS, Levenshtein distance, and CLIP.",
-    architecture: [
-      {
-        step: "01 · PyMuPDF Ingestion & Vector Rendering",
-        detail:
-          "Parses arXiv PDFs, extracts embedded figures, and rasterizes multi-part vector-graphic regions with perceptual deduplication.",
-      },
-      {
-        step: "02 · BLIP-Large Captioning & 5-Model OCR Benchmark",
-        detail:
-          "Generates dense captions via BLIP-Large and runs 5 OCR/vision-language systems, scoring outputs with LCS, Levenshtein distance, and CLIP.",
-      },
-      {
-        step: "03 · Rate-Limited JSONL & Google Drive Sync",
-        detail:
-          "Streams structured results to JSONL with API rate-limit backoff and automated Google Drive synchronization.",
-      },
-    ],
-    engineeringDecisions: [
-      "Rendered vector-graphic regions directly from PDF drawing commands via PyMuPDF rather than relying solely on embedded raster images.",
-      "Combined lexical metrics (LCS, Levenshtein, Char/Word F1) with semantic CLIP scoring to capture both exact symbol fidelity and caption alignment.",
-    ],
-    failureModes: [
-      {
-        risk: "Duplicate figure panels or API throttling on large arXiv batches",
-        mitigation: "Image deduplication stage + built-in rate-limit handler and resumable JSONL streaming.",
-      },
-    ],
-    githubUrl: PROFILE.socials.github,
-    labTab: "vision",
   },
 ];
 
